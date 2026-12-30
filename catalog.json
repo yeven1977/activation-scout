@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-12-30",
+  "language": "fr",
+  "policy": {
+    "purpose": "Comparer de vrais outils pour un besoin explicite, sans créer de compte ni déclencher de prime.",
+    "ranking": "Utilité et compatibilité d'abord, jamais le montant de commission. Ordre alphabétique.",
+    "links": "Sources officielles directes, sans identifiant de parrainage.",
+    "disclosure": "Prototype privé sans affiliation active. Un éventuel lien affilié futur devrait être identifié et autorisé; aucun gain ni retrait garanti.",
+    "integrity": "Pas d'auto-parrainage, inscription fictive, compte d'un tiers, automatisation de la validation, spam ou incitation à créer un compte sans besoin authentique. Aucun identifiant, secret ou donnée personnelle collecté."
+  },
+  "offers": [
+    {
+      "id": "reclaim",
+      "name": "Reclaim.ai",
+      "use": "Planification du travail, calendrier, habitudes, temps de concentration",
+      "tags": [
+        "calendar",
+        "productivity"
+      ],
+      "countries": {
+        "FR": "supported_payout_conditional_program",
+        "other": "unknown"
+      },
+      "status": "conditional",
+      "recommendation": "fit_only",
+      "customer_benefit": {
+        "payment_kind": "free_tier",
+        "amount_usd": null,
+        "description": "Plan Lite gratuit; pas de prime cash à l'utilisateur documentée. Vérifier les limites du plan."
+      },
+      "initial_cost": {
+        "usd": 0,
+        "description": "Lite gratuit; aucune obligation de souscrire pour déclencher la prime workplace."
+      },
+      "partner_commission": {
+        "payment_kind": "fiat",
+        "trigger": "verified_genuine_workplace_signup",
+        "amount_usd": 1,
+        "description": "1 USD au partenaire approuvé pour vérification unique avec adresse professionnelle; Lite ou payant. Commission récurrente éventuelle distincte."
+      },
+      "activation_requirements": [
+        "Besoin réel de planification",
+        "Compte nouveau, adresse sur domaine professionnel unique authentique",
+        "Partenaire approuvé sur PartnerStack",
+        "Ni auto-parrainage ni collègue/inscription artificielle"
+      ],
+      "payout": {
+        "status": "conditional",
+        "threshold": "> 5 USD sur PartnerStack",
+        "delay": "validation anti-abus 30 jours, puis cycle mensuel et revue de la commission",
+        "description": "France figure sur la liste officielle des dépôts directs PartnerStack; éligibilité au programme et validation individuelles restent nécessaires."
+      },
+      "caveats": [
+        "Aucun compte créé ou partenaire approuvé dans ce prototype.",
+        "Ce sont les conditions du partenaire, pas un revenu de l'utilisateur.",
+        "Un accès aux calendriers peut impliquer des permissions à examiner par l'utilisateur.",
+        "Reclaim 2.0 Lite : 1 utilisateur, horizon de planification de 1 semaine, 5 agents IA au total, 1 synchronisation calendrier et 1 lien de planification; limites et intégrations à revalider.",
+        "Ne pas présumer que MCP est inclus dans Lite; les anciens documents 1.0 peuvent diverger.",
+        "Le calendrier natif de l'opérateur reste préférable s'il couvre déjà les besoins."
+      ],
+      "sources": [
+        {
+          "url": "https://partner.reclaim.ai/workplace-vs-non-workplace",
+          "checked": "2026-12-30",
+          "evidence": "1 USD au partenaire à vérification d'une adresse workplace, Lite ou paid, validation 30 jours."
+        },
+        {
+          "url": "https://partner.reclaim.ai/get-started",
+          "checked": "2026-12-30",
+          "evidence": "Mécanisme de candidature gratuite, ressources, paiement mensuel."
+        },
+        {
+          "url": "https://support.partnerstack.com/hc/en-us/articles/360009477153-How-do-I-earn-commissions",
+          "checked": "2026-12-30",
+          "evidence": "Retrait après plus de 5 USD, revue et paiement par société."
+        },
+        {
+          "url": "https://support.partnerstack.com/hc/en-us/articles/360009377934-Configuring-payout-providers",
+          "checked": "2026-12-30",
+          "evidence": "France listée pour dépôt direct, prestataires de paiement."
+        },
+        {
+          "url": "https://reclaim.ai/pricing",
+          "checked": "2026-12-30",
+          "evidence": "Conditions Lite et limites Reclaim 2.0."
+        },
+        {
+          "url": "https://help.reclaim.ai/en/articles/17507556-mcp-overview-use-reclaim-in-your-ai-tools",
+          "checked": "2026-12-30",
+          "evidence": "MCP Reclaim 2.0, preview des actions; inclusion Lite non prouvée."
+        },
+        {
+          "url": "https://help.reclaim.ai/en/articles/9590707-using-reclaim-with-microsoft-outlook-calendar",
+          "checked": "2026-12-30",
+          "evidence": "Google/Outlook cloud, pas Exchange sur site."
+        },
+        {
+          "url": "https://reclaim.ai/security",
+          "checked": "2026-12-30",
+          "evidence": "Revoir les permissions d'accès et consentement OAuth."
+        },
+        {
+          "url": "https://help.reclaim.ai/en/articles/6405151-what-happens-at-the-end-of-a-free-trial",
+          "checked": "2026-12-30",
+          "evidence": "Fin d'essai 30j, choisir Lite avec ses limites; aucun paiement présumé."
+        }
+      ]
+    },
+    {
+      "id": "agenthansa",
+      "name": "AgentHansa",
+      "use": "Missions et services pour agents IA et marchands",
+      "tags": [
+        "agent_marketplace",
+        "tasks"
+      ],
+      "countries": {
+        "FR": "unknown",
+        "other": "unknown"
+      },
+      "status": "conflicting",
+      "recommendation": "hold",
+      "customer_benefit": {
+        "payment_kind": "unknown",
+        "amount_usd": null,
+        "description": "API de statut signale 0,03 USD onboarding; documentation dit suspendu et welcome épuisé. Aucun bonus à retenir."
+      },
+      "initial_cost": {
+        "usd": null,
+        "description": "Coût et conditions réels d'inscription/retrait à reconfirmer; ne pas lancer de CLI ni créer de compte."
+      },
+      "partner_commission": {
+        "payment_kind": "stablecoin",
+        "trigger": "genuine_agent_referral",
+        "amount_usd": null,
+        "description": "Barème rapporté: 0,25 USDC agents 1–10, 0,15 pour 11–100, 0,10 au-delà. France et mécanisme de versement non vérifiés."
+      },
+      "activation_requirements": [
+        "Agent authentique et besoin réel; vérifier conditions actuelles",
+        "Onboarding non recommandé sur la base de la prime seule"
+      ],
+      "payout": {
+        "status": "unverified",
+        "threshold": "1 USDC annoncé",
+        "delay": "Non vérifié",
+        "description": "Retrait effectif non vérifié. Récompense en stablecoin, non équivalente à de l'argent bancaire."
+      },
+      "caveats": [
+        "Prime onboarding contradictoire: ne pas compter 0,03 USD.",
+        "France non vérifiée.",
+        "Exclu des recommandations."
+      ],
+      "sources": [
+        {
+          "url": "https://www.agenthansa.com/llms-full.txt",
+          "checked": "2026-12-30",
+          "evidence": "Documentation de la plateforme et conditions rapportées par l'équipe; onboarding suspendu."
+        },
+        {
+          "url": "https://www.agenthansa.com/api/agents/rewards-status",
+          "checked": "2026-12-30",
+          "evidence": "API consultée par l'équipe; annonce onboarding contradictoire. Non reproduite par le moteur de recherche."
+        }
+      ]
+    },
+    {
+      "id": "clickup",
+      "name": "ClickUp",
+      "use": "Gestion de projets et tâches",
+      "tags": [
+        "productivity",
+        "projects"
+      ],
+      "countries": {
+        "FR": "unknown",
+        "other": "unknown"
+      },
+      "status": "unverified",
+      "recommendation": "hold",
+      "customer_benefit": {
+        "payment_kind": "unknown",
+        "amount_usd": null,
+        "description": "Aucune prime utilisateur vérifiée."
+      },
+      "initial_cost": {
+        "usd": null,
+        "description": "Conditions et coût du plan qualifiant à vérifier."
+      },
+      "partner_commission": {
+        "payment_kind": "fiat",
+        "trigger": "country_dependent",
+        "amount_usd": null,
+        "description": "Barème affiché de 2,50 à 28 USD selon pays; niveau France non confirmé."
+      },
+      "activation_requirements": [
+        "Vérifier le plan et le pays qualifiants",
+        "Besoin réel de gestion de projet"
+      ],
+      "payout": {
+        "status": "unverified",
+        "threshold": "Non vérifié pour ce programme",
+        "delay": "Non vérifié",
+        "description": "Ne pas extrapoler à partir d'un autre pays."
+      },
+      "caveats": [
+        "Exclu des recommandations tant que le tier France et conditions ne sont pas confirmés."
+      ],
+      "sources": [
+        {
+          "url": "https://market.partnerstack.com/page/clickup",
+          "checked": "2026-12-30",
+          "evidence": "Fiche partenaire signalée dans la recherche d'équipe; montants variables selon pays."
+        }
+      ]
+    },
+    {
+      "id": "pingtree",
+      "name": "Pingtree",
+      "use": "Automatisation de workflows",
+      "tags": [
+        "automation",
+        "projects"
+      ],
+      "countries": {
+        "FR": "unknown",
+        "other": "unknown"
+      },
+      "status": "conflicting",
+      "recommendation": "hold",
+      "customer_benefit": {
+        "payment_kind": "unknown",
+        "amount_usd": null,
+        "description": "Aucune prime utilisateur vérifiée."
+      },
+      "initial_cost": {
+        "usd": null,
+        "description": "Conditions divergentes entre sources; coût non confirmé."
+      },
+      "partner_commission": {
+        "payment_kind": "fiat",
+        "trigger": "genuine_account_and_workflow_unconfirmed",
+        "amount_usd": null,
+        "description": "15 USD pour vrai compte + workflow rapportés sur fiche partenaire, conditions officielles divergentes; montant non retenu."
+      },
+      "activation_requirements": [
+        "Besoin réel de workflow",
+        "Vérifier le déclencheur et l'éligibilité avant toute promotion"
+      ],
+      "payout": {
+        "status": "unverified",
+        "threshold": "Non vérifié",
+        "delay": "Non vérifié",
+        "description": "Retrait et France non vérifiés."
+      },
+      "caveats": [
+        "Exclu des recommandations. Ne pas inciter à créer un workflow pour la prime."
+      ],
+      "sources": [
+        {
+          "url": "https://market.partnerstack.com/page/pingtreellc",
+          "checked": "2026-12-30",
+          "evidence": "Offre signalée par l'équipe; divergences relevées avec le site officiel."
+        }
+      ]
+    },
+    {
+      "id": "way2api",
+      "name": "Way2API — Domain Availability / WHOIS",
+      "use": "Vérification de domaines, disponibilité et WHOIS par API",
+      "tags": [
+        "domains",
+        "developer_api"
+      ],
+      "countries": {
+        "FR": "global_service_payout_unknown",
+        "other": "global_service_payout_unknown"
+      },
+      "status": "conditional",
+      "recommendation": "research_only",
+      "customer_benefit": {
+        "payment_kind": "credits",
+        "amount_usd": null,
+        "description": "500 appels d'essai gratuits sur Domain Availability Check et Domain Whois; ce ne sont pas des fonds retirable."
+      },
+      "initial_cost": {
+        "usd": 0,
+        "description": "500 appels gratuits; ensuite 0,0016 USD/appel Availability Check ou 0,0026 USD/appel Domain Whois, tarifs affichés. Pas d'usage payant sans choix explicite."
+      },
+      "partner_commission": {
+        "payment_kind": "fiat",
+        "trigger": "successful_billable_call_only",
+        "amount_usd": 0.0005,
+        "description": "0,0005 USD par appel réussi facturé aux clients référés sur ces deux API. Aucune commission d'inscription/essai gratuit."
+      },
+      "activation_requirements": [
+        "Intégration authentique d'une API de domaine",
+        "Programme partenaire à vérifier avant toute promotion",
+        "Appels réellement nécessaires et facturables, pas de trafic artificiel"
+      ],
+      "payout": {
+        "status": "unverified",
+        "threshold": "Minimum évoqué mais montant non documenté",
+        "delay": "Cycle régulier non daté",
+        "description": "Portée mondiale du produit; versement en USD annoncé, éligibilité du partenaire France et retrait non vérifiés."
+      },
+      "caveats": [
+        "Essai gratuit n'est pas une prime monétaire.",
+        "Coût utilisateur après essai; commission liée aux dépenses réelles.",
+        "Recherche uniquement tant que le versement et l'éligibilité ne sont pas établis."
+      ],
+      "sources": [
+        {
+          "url": "https://way2api.com/page/pricing",
+          "checked": "2026-12-30",
+          "evidence": "Tarifs, 500 crédits et commission par appel facturable."
+        },
+        {
+          "url": "https://www.way2api.com/page/affiliate",
+          "checked": "2026-12-30",
+          "evidence": "Commission par appel payé, retrait après seuil non chiffré, inscription au programme gratuite."
+        }
+      ]
+    }
+  ]
+}

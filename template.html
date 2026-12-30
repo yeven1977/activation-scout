@@ -1,0 +1,68 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Activation Scout — prototype privé</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#142638;font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:28px 20px}header{border-radius:20px;background:#10293e;color:white;padding:25px}header h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:.2em 0}header p{max-width:720px}header small{color:#8fdbca;font-weight:700;letter-spacing:.08em}fieldset{margin:20px 0;background:white;border:1px solid #d5e0e9;border-radius:16px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}label{display:flex;flex-direction:column;gap:7px;font-size:.88rem;font-weight:650}select{font:inherit;padding:9px;border-radius:7px;border:1px solid #aebcc6;background:white;color:#142638}label.check{flex-direction:row;align-items:center;font-size:.92rem}label.check input{width:18px;height:18px}.note{background:#e2ecef;padding:12px;border-radius:9px}.card{background:white;border:1px solid #dbe3eb;border-left:5px solid #278471;border-radius:14px;padding:18px;margin:12px 0}.card.hold{border-left-color:#c17538}.pill{display:inline-block;background:#d8f0e9;color:#195a48;font-size:.82rem;padding:3px 8px;border-radius:99px;font-weight:650}.hold .pill{background:#ffefd9;color:#864c13}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.panel{padding:10px;background:#f5f8fa;border-radius:8px}.panel h3{margin:0;font-size:.93rem}.panel p{font-size:.92rem;margin:.5em 0}h2{font-size:1.36rem;margin:.5rem 0}details{margin-top:12px}a{color:#155a76;overflow-wrap:anywhere}ul{padding-left:20px}li{margin:5px 0}.footer{font-size:.85rem;color:#596b7c}#resultsCount{font-weight:700}
+</style></head><body><main>
+<header><small>PILOTE GRATUIT · SANS LIEN AFFILIÉ</small><h1>Activation Scout</h1><p>Trouver un outil adapté à un vrai besoin, selon ses coûts et les conditions officielles. Aucun gain ni retrait garanti. Les crédits et commissions des parrains ne sont pas des primes utilisateur.</p></header>
+<fieldset><legend>Assistant calendrier — diagnostic avant activation</legend>
+<label>Outil agenda existant<select id="provider"><option value="unknown">Non précisé</option><option value="google">Google Calendar</option><option value="outlook_cloud">Outlook Calendar (cloud)</option><option value="exchange_onprem">Exchange sur site</option><option value="other">Autre</option></select></label>
+<label>Agenda natif couvre déjà le besoin ?<select id="native"><option value="yes">Oui</option><option value="no">Non</option></select></label>
+<label>Besoin d'automatiser blocs focus / réordonnancement ?<select id="smart"><option value="no">Non / pas encore</option><option value="yes">Oui</option></select></label>
+<label>Préférence<select id="preference"><option value="neutral">Ouvert si réel gain de temps</option><option value="native_only">Agenda natif uniquement</option></select></label>
+<label>Prêt à examiner les permissions OAuth ?<select id="consent"><option value="no">Non / pas encore</option><option value="yes">Oui (pas une autorisation OAuth)</option></select></label>
+<label>Limites Lite acceptables ?<select id="limits"><option value="no">Non / pas encore vérifiées</option><option value="yes">Oui : 1 utilisateur, 1 semaine, 5 agents, 1 sync, 1 lien</option></select></label>
+<p id="decision" class="note" aria-live="polite"></p></fieldset>
+<fieldset><legend>Filtrer selon votre besoin</legend>
+<label>Usage<select id="use"><option value="all">Tous les usages</option><option value="calendar">Calendrier</option><option value="productivity">Productivité</option><option value="projects">Projets</option><option value="automation">Workflows</option><option value="agent_marketplace">Marché d'agents</option><option value="tasks">Missions</option><option value="developer_api">API développeur</option><option value="domains">Domaines</option></select></label>
+<label>Pays<select id="country"><option value="FR">France</option><option value="other">Autres pays non vérifiés</option><option value="all">Tous pays (pas de filtre)</option></select></label>
+<label>Pour qui ?<select id="party"><option value="customer">Bénéfice utilisateur</option><option value="partner">Commission partenaire</option></select></label>
+<label>Type de bénéfice / règlement<select id="payment"><option value="all">Tous</option><option value="fiat">Monnaie classique (conditionnel)</option><option value="stablecoin">Stablecoin</option><option value="credits">Crédits non retirable</option><option value="free_tier">Plan gratuit</option><option value="unknown">Non vérifié</option></select></label>
+<label class="check"><input id="research" type="checkbox">Inclure les pistes non confirmées / contradictoires</label>
+</fieldset><p class="note">Par défaut, seuls les rapprochements conditionnels sont affichés, pas des offres garanties. Critère : usage et compatibilité, jamais la commission.</p><p id="resultsCount" aria-live="polite"></p><section id="results"></section><p class="footer">Instantané du 30/12/2026 · Aucun compte, aucun suivi, aucune donnée personnelle collectée, aucun lien de parrainage. Ouvrir les sources officielles uniquement pour examiner leurs conditions. Revalider avant toute activation authentique.</p></main>
+<script>
+'use strict';
+const CATALOG=/*DATA*/;
+const $=id=>document.getElementById(id);
+function choose({use,country,party,payment,research}) {
+ return CATALOG.offers.filter(o=>{
+   if (use!=='all'&&!o.tags.includes(use)) return false;
+   const eligibility=country==='all'?'not_filtered':(o.countries[country]||o.countries.other||'unknown');
+   const fit=o.recommendation==='fit_only'&&(country==='all'||eligibility==='supported_payout_conditional_program');
+   if (!research&&!fit) return false;
+   const benefit=party==='customer'?o.customer_benefit:o.partner_commission;
+   return payment==='all'||benefit.payment_kind===payment;
+ }).sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+}
+function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function panel(title,body){let d=node('div',undefined,'panel');d.append(node('h3',title),node('p',body));return d}
+function render(){
+ const opts={use:$('use').value,country:$('country').value,party:$('party').value,payment:$('payment').value,research:$('research').checked};
+ const offers=choose(opts),results=$('results');results.replaceChildren();$('resultsCount').textContent=offers.length+' résultat'+(offers.length===1?'':'s');
+ if(!offers.length){results.append(node('p','Aucune offre correspondant aux critères vérifiés. Élargissez uniquement pour explorer les pistes non confirmées.'));return;}
+ for(const o of offers){
+   const fit=o.recommendation==='fit_only'&&(opts.country==='all'||o.countries[opts.country]==='supported_payout_conditional_program');
+   let c=node('article',undefined,'card'+(fit?'':' hold'));
+   c.append(node('span',fit?'Adéquation conditionnelle':o.status==='conflicting'?'Conditions contradictoires · exclu':'Non confirmé · recherche uniquement','pill'), node('h2',o.name), node('p',o.use));
+   const g=node('div',undefined,'grid');
+   g.append(panel('Bénéfice utilisateur',o.customer_benefit.description),panel('Coût initial et après essai',o.initial_cost.description),panel('Commission éventuelle DU PARTENAIRE',o.partner_commission.description),panel('Conditions de versement',o.payout.threshold+' · '+o.payout.delay+'. '+o.payout.description));
+   c.append(g);
+   const more=node('details');more.append(node('summary','Conditions, réserves et sources officielles'));
+   const list=node('ul');for(const t of [...o.activation_requirements,...o.caveats]) list.append(node('li',t));
+   more.append(list,node('p','Sources vérifiées par l’équipe au '+CATALOG.as_of+':'));
+   for(const s of o.sources){const row=node('p'),a=node('a',s.url);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a,node('small',' — '+s.evidence));more.append(row)}
+   c.append(more);results.append(c);
+ }
+}
+for(const id of ['use','country','party','payment','research']) $(id).addEventListener('change',render);
+function calendarFit(o){
+ if(o.native_sufficient)return {decision:'stay_native',explanation:'Le calendrier existant couvre le besoin. Aucune nouvelle intégration ni inscription nécessaire.'};
+ if(!o.need_smart_planning)return {decision:'clarify_need',explanation:'Préciser le besoin non couvert et chercher un réglage natif avant une intégration.'};
+ if(o.preference==='native_only')return {decision:'stay_native_or_manual',explanation:'Respecter la préférence : essayer des blocs de temps natifs ou les créer manuellement; aucune inscription.'};
+ if(!['google','outlook_cloud'].includes(o.provider))return {decision:'unsupported_or_unknown',explanation:"Le fournisseur n’est pas confirmé compatible. Ne pas connecter de compte; vérifier une solution native."};
+ if(o.consent!=='yes')return {decision:'consent_required',explanation:'Une intégration impliquerait l’accès au calendrier. Ne pas autoriser OAuth silencieusement; expliquer les permissions et demander l’accord.'};
+ if(!o.acceptable_lite_limits)return {decision:'check_limits',explanation:'Vérifier que Lite (1 utilisateur, horizon 1 semaine, 5 agents IA au total, 1 sync et 1 lien) couvre réellement le besoin. Aucun achat ou changement de plan.'};
+ return {decision:'reclaim_conditional',explanation:'Reclaim Lite peut être examiné pour focus time / réordonnancement Google/Outlook cloud. Vérifier permissions, conditions et limites dans les docs 2.0. Aucun MCP sur Lite présumé. Demander une autorisation explicite avant d’ouvrir une inscription.'};
+}
+function renderCalendar(){const fit=calendarFit({provider:$('provider').value,native_sufficient:$('native').value==='yes',need_smart_planning:$('smart').value==='yes',preference:$('preference').value,consent:$('consent').value,acceptable_lite_limits:$('limits').value==='yes'});$('decision').textContent=fit.explanation}
+for(const id of ['provider','native','smart','preference','consent','limits']) $(id).addEventListener('change',renderCalendar);
+window.ActivationScout={choose,render,calendarFit,renderCalendar};render();renderCalendar();
+</script></body></html>
